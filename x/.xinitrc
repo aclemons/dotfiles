@@ -1,6 +1,7 @@
 #!/bin/sh
 
-export XDG_RUNTIME_DIR="/run/user/$(id -u)"
+XDG_RUNTIME_DIR="/run/user/$(id -u)"
+export XDG_RUNTIME_DIR
 
 userresources=$HOME/.Xresources
 usermodmap=$HOME/.Xmodmap
@@ -13,14 +14,14 @@ sysmodmap=/etc/X11/xinit/.Xmodmap
 [ -f $userresources ] && /usr/bin/xrdb -merge $userresources
 [ -f $usermodmap ] && /usr/bin/xmodmap $usermodmap
 
-if [ -z "$DEBUG_SESSION_BUS_ADDRESS" ] && [ -x /usr/bin/dbus-launch ] ; then
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && [ -x /usr/bin/dbus-launch ] ; then
   eval "$(dbus-launch --sh-syntax --exit-with-session)"
 fi
 
-dbus-update-activation-environment --all
+eval "$(gnome-keyring-daemon --start --components=pkcs11,secrets,ssh)"
+export SSH_AUTH_SOCK
 
-eval "$(gnome-keyring-daemon --start --components=pkcs11,secrets)"
-export GNOME_KEYRING_CONTROL
+dbus-update-activation-environment --all
 
 [ -x /usr/bin/vmware-user ] && /usr/bin/vmware-user
 [ -x /usr/bin/spice-vdagent ] && /usr/bin/spice-vdagent
@@ -37,8 +38,4 @@ if grep ubuntu /etc/os-release > /dev/null 2>&1 ; then
 fi
 
 # Start i3
-if [ -z "$DESKTOP_SESSION" ] && [ -x /usr/bin/ck-launch-session ]; then
-  exec ssh-agent ck-launch-session dbus-launch --exit-with-session /usr/bin/i3
-else
-  exec ssh-agent /usr/bin/i3
-fi
+exec /usr/bin/i3
