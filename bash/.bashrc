@@ -696,6 +696,11 @@ if command -v thefuck > /dev/null ; then
   eval $(thefuck --alias)
 fi
 
+if command -v pay-respects > /dev/null ; then
+  # shellcheck disable=SC2046
+  eval "$(pay-respects bash --alias)"
+fi
+
 # if [ -s "$HOME/.gvm/scripts/gvm" ] ; then
 #   # shellcheck disable=SC1091
 #   source "$HOME/.gvm/scripts/gvm"
