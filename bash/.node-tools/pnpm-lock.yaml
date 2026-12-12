@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@modelcontextprotocol/server-filesystem':
-        specifier: 2.4.1
-        version: 2.4.1
+        specifier: 2.4.2
+        version: 2.4.2
       '@vue/language-server':
         specifier: 3.3.14
         version: 3.3.14(typescript@6.0.3)
@@ -92,8 +92,8 @@ packages:
     peerDependencies:
       '@modelcontextprotocol/server': ^2.4.0
 
-  '@modelcontextprotocol/server-filesystem@2.4.1':
-    resolution: {integrity: sha512-77Az42zbdj97BPS+3d0gGc74BoYxhR/tY1SodV7VjhZRbJt8PTeQtZfPOZncXXOVuUc8rY+BdFgIeaFwo8IzZg==}
+  '@modelcontextprotocol/server-filesystem@2.4.2':
+    resolution: {integrity: sha512-ay4FUqWpBqhsLAFh+LZUvVHsEAEE/LJARkiZEa+lun59Mdz0D/ZTvLxIWpoz0y5zCpVPskaNAgaNDGzlu1Ccxw==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -613,7 +613,7 @@ snapshots:
       '@modelcontextprotocol/server': 2.4.0
       hono: 4.13.19
 
-  '@modelcontextprotocol/server-filesystem@2.4.1':
+  '@modelcontextprotocol/server-filesystem@2.4.2':
     dependencies:
       '@modelcontextprotocol/node': 2.1.2(@modelcontextprotocol/server@2.4.0)
       '@modelcontextprotocol/server': 2.4.0
