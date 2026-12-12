@@ -1,3 +1,13 @@
 minimumReleaseAge: 10080 # 7 days
 minimumReleaseAgeExclude:
   - '@modelcontextprotocol/server-filesystem@2.4.1 || 2.4.2'
+  - '@volar/language-core@2.4.33'
+  - '@volar/language-server@2.4.33'
+  - '@volar/language-service@2.4.33'
+  - '@volar/source-map@2.4.33'
+  - '@volar/typescript@2.4.33'
+  - '@vue/language-core@3.4.1'
+  - '@vue/language-server@3.4.1'
+  - '@vue/language-service@3.4.1'
+  - '@vue/typescript-plugin@3.4.1'
+  - vue-component-meta@3.4.1
