@@ -199,3 +199,8 @@ exec st &
 exec --no-startup-id fcitx5 -d
 
 workspace_layout tabbed
+
+# firefox sandbox profiles
+for_window [class="firefox-money"] title_format "<b><span foreground='#ff5555'>[money]</span></b> %title"
+for_window [class="firefox-accounts"] title_format "<b><span foreground='#ffaa33'>[accounts]</span></b> %title"
+for_window [class="firefox-general"] title_format "<b>[general]</b> %title"

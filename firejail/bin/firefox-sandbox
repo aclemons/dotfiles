@@ -1,0 +1,33 @@
+#!/bin/bash
+
+set -e
+set -o pipefail
+
+if ! command -v firejail > /dev/null 2>&1 ; then
+  printf "firejail not found\n" >&2
+  exit 1
+fi
+
+name=$1
+shift || true
+
+opts=()
+
+case "$name" in
+  money|accounts)
+    run=/run/user/$(id -u)
+    opts+=(--nosound "--blacklist=$run/pipewire-0" "--blacklist=$run/pipewire-0-manager" "--blacklist=$run/pulse")
+    ;;
+  general)
+    ;;
+  *)
+    printf "usage: firefox-sandbox money|accounts|general [args]\n" >&2
+    exit 1
+    ;;
+esac
+
+home="$HOME/.sandbox/firefox-$name"
+mkdir -p "$home/Downloads"
+chmod 0700 "$HOME/.sandbox" "$home"
+
+exec firejail --private="$home" --novideo --blacklist=/srv "${opts[@]}" firefox -no-remote --class "firefox-$name" --name "firefox-$name" --profile "$HOME/profile" "$@"

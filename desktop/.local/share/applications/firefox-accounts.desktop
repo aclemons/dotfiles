@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox (accounts)
+Exec=firefox-sandbox accounts %u
+Icon=firefox
+Terminal=false
+Categories=Network;WebBrowser;

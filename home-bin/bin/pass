@@ -1,0 +1,16 @@
+#!/bin/sh
+
+set -e
+set -o pipefail
+
+case "$(uname)" in
+  Darwin) cmd=/opt/homebrew/bin/pass ;;
+       *) cmd=/usr/bin/pass ;;
+esac
+
+if [ -d "$HOME/.gnupg-pass" ]; then
+  GNUPGHOME="$HOME/.gnupg-pass"
+  export GNUPGHOME
+fi
+
+exec "$cmd" "$@"

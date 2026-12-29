@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Firefox (money)
+Exec=firefox-sandbox money %u
+Icon=firefox
+Terminal=false
+Categories=Network;WebBrowser;

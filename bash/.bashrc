@@ -496,9 +496,9 @@ fi
 # When editing with pass, if we are using elvis, force temp files to /dev/shm
 function pass() {
   if [[ ${1:-} == edit ]] ; then
-    GNUPGHOME=$HOME/.gnupg-pass SESSIONPATH=/dev/shm command pass "$@"
+    SESSIONPATH=/dev/shm command pass "$@"
   else
-    GNUPGHOME=$HOME/.gnupg-pass command pass "$@"
+    command pass "$@"
   fi
 }
 
