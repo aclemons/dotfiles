@@ -176,9 +176,12 @@ if [ ! -e $_bashrc_eternal_history_file ] ; then
     chmod 0600 $_bashrc_eternal_history_file
 fi
 
+# regex for stripping secrets from eternal history (not perfect)
+_bashrc_secret_regex='(ghp_|github_pat_|glpat-|xox[bpas]-|sk-[A-Za-z0-9]{20}|eyJ[A-Za-z0-9_-]{10,}\.|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|://[^/[:space:]:@]+:[^/[:space:]@$]+@|[Aa]uthorization: *(Bearer|Basic|token) +[^$"'"'"'[:space:]]|(PASS(WORD)?|TOKEN|SECRET|SECRET_ACCESS_KEY|API_?KEY)=[^$"'"'"'[:space:]]{20,})'
+
 function _add_to_history() {
-    # prevent historizing last command of last session on new shells
-    if [ $_first_invoke != 0 ] ; then
+    # prevent historising last command of last session on new shells
+    if [ "$_first_invoke" != 0 ] ; then
         _first_invoke=0
         return
     fi
@@ -196,7 +199,10 @@ function _add_to_history() {
     line="$line $BASHPID"
     line="$line \"$quoted_pwd\""
     line="$line $history"
-    printf "%s\n" "$line" >> "$_bashrc_eternal_history_file"
+
+    if ! [[ $history =~ $_bashrc_secret_regex ]] ; then
+      printf "%s\n" "$line" >> "$_bashrc_eternal_history_file"
+    fi
 
     _last_history=$history
 
