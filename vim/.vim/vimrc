@@ -202,6 +202,13 @@ augroup vimrc
   au BufNewFile,BufRead jenkinsfile*         set filetype=groovy
 augroup END
 
+" carefully handle pass edit tmp files
+augroup redact_pass
+  autocmd!
+  autocmd BufNewFile,BufRead /dev/shm/pass.?*/?*.txt,/tmp/pass.?*/?*.txt
+    \ setlocal noswapfile nobackup noundofile viminfo=
+augroup END
+
 " some more mappings
 nnoremap <Space>bd :bd<ENTER>
 nnoremap <Space>bn :bn<ENTER>
