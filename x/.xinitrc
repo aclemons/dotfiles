@@ -18,8 +18,7 @@ if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && [ -x /usr/bin/dbus-launch ] ; then
   eval "$(dbus-launch --sh-syntax --exit-with-session)"
 fi
 
-eval "$(gnome-keyring-daemon --start --components=pkcs11,secrets,ssh)"
-export SSH_AUTH_SOCK
+eval "$(gnome-keyring-daemon --start --components=pkcs11,secrets)"
 
 dbus-update-activation-environment --all
 
@@ -38,4 +37,4 @@ if grep ubuntu /etc/os-release > /dev/null 2>&1 ; then
 fi
 
 # Start i3
-exec /usr/bin/i3
+exec ssh-agent /usr/bin/i3
