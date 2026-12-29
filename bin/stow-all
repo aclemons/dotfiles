@@ -21,6 +21,8 @@ if [ "$prog" = "" ] ; then
 fi
 
 mkdir -p "$HOME/.cargo"
+mkdir -p "$HOME/.gnupg"
+chmod 0700 "$HOME/.gnupg"
 mkdir -p "$HOME/.config"
 mkdir -p "$HOME/.local/share"
 mkdir -p "$HOME/.mutt"
@@ -29,7 +31,7 @@ chmod 0700 "$HOME/.ssh"
 mkdir -p "$HOME/.spacemacs.d"
 mkdir -p "$HOME/.vim"
 
-for package in aspell bash elvis emacs i3 mutt node nvi readline ssh tmux vim x ; do
+for package in aspell bash elvis emacs gnupg i3 mutt node nvi readline ssh tmux vim x ; do
   if [ "$package" = "i3" ] || [ "$package" = "x" ] ; then
     if command -v X > /dev/null 2>&1 && [ "$(id -u)" -ne 0 ] ; then
       printf 'Configuring %s\n' "$package"

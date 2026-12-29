@@ -9,7 +9,7 @@ set sendmail = "/usr/sbin/emailrelay-submit --spool-dir $HOME/.emailrelay/spools
 # Message-ID
 set hostname = "`pass email/runbox | sed -n 's/email: //p' | sed 's/^.*@//'`"
 
-set pgp_default_key="0xFACBDA2B"
+set pgp_default_key="0x217C7228C48DC5FF2C876E3ACD26380FFACBDA2B"
 
 set spoolfile = "+Inbox"
 
