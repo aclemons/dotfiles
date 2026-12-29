@@ -562,7 +562,7 @@ function timeis() {
 
   search=${search/ /_}
 
-  w3m -dump "http://time.is/$search" | sed -n '/[[:digit:]][[:digit:]]:[[:digit:]][[:digit:]]:[[:digit:]][[:digit:]]/p;/^Time in /p;/^Sun: /p' | sed 's/More info$//'
+  w3m -dump "https://time.is/$search" | sed -n '/[[:digit:]][[:digit:]]:[[:digit:]][[:digit:]]:[[:digit:]][[:digit:]]/p;/^Time in /p;/^Sun: /p' | sed 's/More info$//'
 }
 
 # translate a word
