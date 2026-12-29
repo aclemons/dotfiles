@@ -584,11 +584,22 @@ function find_mvn_project() {
     return 1
   fi
 
+  local xpath
   if [ $# -eq 1 ] ; then
-    find . -name pom.xml -print0 | xargs -I xx -0 sh -c "(xmllint --xpath \"/*[local-name()='project' and *[local-name()='artifactId' and text()='$1']]\" xx > /dev/null 2>&1 && echo xx) || true" | grep .
+    xpath="/*[local-name()='project' and *[local-name()='artifactId' and text()='$1']]"
   else
-    find . -name pom.xml -print0 | xargs -I xx -0 sh -c "(xmllint --xpath \"/*[local-name()='project' and *[local-name()='artifactId' and text()='$2'] and ((*[local-name()='parent']/*[local-name()='groupId' and text()='$1'] and not(*[local-name()='groupId' and text()='$1'])) or (*[local-name()='groupId' and text()='$1']))]\" xx > /dev/null 2>&1 && echo xx) || true" | grep .
+    xpath="/*[local-name()='project' and *[local-name()='artifactId' and text()='$2'] and ((*[local-name()='parent']/*[local-name()='groupId' and text()='$1'] and not(*[local-name()='groupId' and text()='$1'])) or (*[local-name()='groupId' and text()='$1']))]"
   fi
+
+  local pom found=1
+  while IFS= read -r -d '' pom ; do
+    if xmllint --xpath "$xpath" "$pom" > /dev/null 2>&1 ; then
+      echo "$pom"
+      found=0
+    fi
+  done < <(find . -name pom.xml -print0)
+
+  return $found
 }
 
 function goto_mvn_project() {
