@@ -1,0 +1,18 @@
+[alias]
+    co = checkout
+    st = status
+    hreset = !git reset --hard $(git rev-parse --abbrev-ref --symbolic-full-name @{u})
+[core]
+    excludesfile = ~/.gitignore
+    pager = less -R
+[pull]
+    rebase = false
+[gpg]
+    program = gpg2
+[commit]
+    gpgsign = true
+[init]
+    defaultBranch = master
+
+[include]
+    path = ~/.gitconfig.local
