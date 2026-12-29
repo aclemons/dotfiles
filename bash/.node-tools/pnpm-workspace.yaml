@@ -1,6 +1,6 @@
 minimumReleaseAge: 10080 # 7 days
 minimumReleaseAgeExclude:
-  - '@modelcontextprotocol/server-filesystem@2.6.0'
+  - "@modelcontextprotocol/server-filesystem@2.6.0"
   - zod@4.6.6
   - minimatch@11.0.1 || 11.0.8
 overrides:

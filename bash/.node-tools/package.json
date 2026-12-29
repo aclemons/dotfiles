@@ -1,14 +1,6 @@
 {
-  "name": "node-tools",
-  "version": "1.0.0",
-  "description": "",
-  "license": "ISC",
   "author": "",
-  "type": "commonjs",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "description": "",
   "devDependencies": {
     "@modelcontextprotocol/server-filesystem": "2.6.0",
     "@vue/language-server": "3.4.4",
@@ -16,5 +8,13 @@
     "bash-language-server": "5.8.1",
     "typescript": "6.0.3",
     "typescript-language-server": "6.1.0"
-  }
+  },
+  "license": "ISC",
+  "main": "index.js",
+  "name": "node-tools",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "type": "commonjs",
+  "version": "1.0.0"
 }

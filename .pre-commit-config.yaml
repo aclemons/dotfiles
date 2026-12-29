@@ -1,0 +1,46 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # frozen: v6.0.0
+    hooks:
+      - id: check-added-large-files
+      - id: check-executables-have-shebangs
+      - id: check-json
+      - id: check-shebang-scripts-are-executable
+        exclude: ^bash/\.cargo/env$
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+        exclude: ^nvi/\.nexrc$
+
+  - repo: https://github.com/google/yamlfmt
+    rev: 21ca5323a9c87ee37a434e0ca908efc0a89daa07 # frozen: v0.21.0
+    hooks:
+      - id: yamlfmt
+
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: 95bfc3e4fe1aaeb838617a6f0c949684b2b84e91 # frozen: v3.10.3
+    hooks:
+      - id: prettier
+        exclude: ^bash/\.node-tools/pnpm-lock\.yaml$
+
+  - repo: https://github.com/koalaman/shellcheck-precommit
+    rev: fa7775332effdcc0cc63c567b64307237ac8f875 # frozen: v0.12.0
+    hooks:
+      - id: shellcheck
+        args: [-x]
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
+    hooks:
+      - id: actionlint-docker
+
+  - repo: https://github.com/zizmorcore/zizmor-pre-commit
+    rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
+    hooks:
+      - id: zizmor
+
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.53.0
+    hooks:
+      - id: typos
+        args: [--force-exclude]

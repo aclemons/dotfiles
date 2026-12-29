@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Enable the subsequent settings only in interactive sessions
 case $- in
   *i*) ;;
@@ -10,6 +11,7 @@ export OSH="$HOME/.oh-my-bash"
 # Set name of the theme to load. Optionally, if you set this to "random"
 # it'll load a random theme each time that oh-my-bash is loaded.
 # OSH_THEME="gallifrey"
+# shellcheck disable=SC2034
 OSH_THEME="powerline-plain"
 # OSH_THEME="demula"
 # OSH_THEME="clean"
@@ -26,6 +28,7 @@ OSH_THEME="powerline-plain"
 # OMB_HYPHEN_SENSITIVE="false"
 
 # Uncomment the following line to disable bi-weekly auto-update checks.
+# shellcheck disable=SC2034
 DISABLE_AUTO_UPDATE="true"
 
 # Uncomment the following line to change how often to auto-update (in days).
@@ -38,6 +41,7 @@ DISABLE_AUTO_UPDATE="true"
 # DISABLE_AUTO_TITLE="true"
 
 # Uncomment the following line to enable command auto-correction.
+# shellcheck disable=SC2034
 ENABLE_CORRECTION="false"
 
 # Uncomment the following line to display red dots whilst waiting for completion.
@@ -77,6 +81,7 @@ ENABLE_CORRECTION="false"
 
 # To disable the uses of "sudo" by oh-my-bash, please set "false" to
 # this variable.  The default behavior for the empty value is "true".
+# shellcheck disable=SC2034
 OMB_USE_SUDO=false
 
 # To enable/disable display of Python virtualenv and condaenv
@@ -87,12 +92,14 @@ OMB_USE_SUDO=false
 # OMB_PROMPT_SHOW_SPACK_ENV=true  # enable
 # OMB_PROMPT_SHOW_SPACK_ENV=false # disable
 
+# shellcheck disable=SC2034
 OMB_PLUGIN_NVM_AUTO_USE=true
 
 # Which completions would you like to load? (completions can be found in ~/.oh-my-bash/completions/*)
 # Custom completions may be added to ~/.oh-my-bash/custom/completions/
 # Example format: completions=(ssh git bundler gem pip pip3)
 # Add wisely, as too many completions slow down shell startup.
+# shellcheck disable=SC2034
 completions=(
   system
 )
@@ -101,6 +108,7 @@ completions=(
 # Custom aliases may be added to ~/.oh-my-bash/custom/aliases/
 # Example format: aliases=(vagrant composer git-avh)
 # Add wisely, as too many aliases slow down shell startup.
+# shellcheck disable=SC2034
 aliases=(
 )
 
@@ -108,6 +116,7 @@ aliases=(
 # Custom plugins may be added to ~/.oh-my-bash/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
+# shellcheck disable=SC2034
 plugins=(
   donottrack
   nvm
@@ -216,6 +225,7 @@ function _add_to_history() {
 
 function __fzf_eternal_history__() {
   shopt -u nocaseglob nocasematch
+  # shellcheck disable=SC2091
   < "$_bashrc_eternal_history_file" FZF_DEFAULT_OPTS="--height ${FZF_TMUX_HEIGHT:-40%} $FZF_DEFAULT_OPTS --tac --sync -n2..,.. --tiebreak=index --bind=ctrl-r:toggle-sort $FZF_CTRL_R_OPTS +m" $(__fzfcmd) | cut -d' ' -f6-
 }
 
@@ -429,6 +439,7 @@ else
     alias emacs="emacs -nw"
     alias emacsclient="emacsclient -nw -a '' -c"
   else
+    # shellcheck disable=SC2139
     [[ -e /usr/bin ]] && alias emacs="$(basename "$(find /usr/bin/ -name 'emacs*-no-x11')") -nw" && alias emacsclient="$(basename "$(find /usr/bin/ -name 'emacs*-no-x11')") -nw -a '' -c"
   fi
 fi
@@ -534,9 +545,7 @@ function bundledate() {
     return 2
   fi
 
-  bnddate="$(unzip -q -c "$arg"  META-INF/MANIFEST.MF | perl -0pe 's/\r?\n //sg' | perl -pe 's/\r\n/\n/g' | grep Bnd-LastModified)"
-
-  if [ ! $? = 0 ] ; then
+  if ! bnddate="$(unzip -q -c "$arg"  META-INF/MANIFEST.MF | perl -0pe 's/\r?\n //sg' | perl -pe 's/\r\n/\n/g' | grep Bnd-LastModified)" ; then
     echo "$arg does not have a Bnd-LastModified manifest entry"
     return 3
   fi
@@ -576,7 +585,7 @@ function timeis() {
 
 # translate a word
 function tl() {
-  w3m -dump "https://dict.leo.org/englisch-deutsch/$@" \
+  w3m -dump "https://dict.leo.org/englisch-deutsch/$*" \
     | sed '1,/Aktivieren Sie JavaScript für mehr Features/d' \
     | sed '1d' \
     | sed '/Weitere Aktionen/Q' \
@@ -630,6 +639,7 @@ function diff_multimodule {
     return 1
   fi
 
+  # shellcheck disable=SC2016
   git submodule foreach -q 'sh -c "git diff '"$1..$2"' -- . | filterdiff --clean --addprefix '\'' $path/'\'' -x '\''*/*Test.java'\'' -x '\''*/pom.xml'\'' -x '\''*/category.xml'\'' -x '\''*/feature.xml'\'' -x '\''*/MANIFEST.MF'\'' -x '\''*/*.product'\'' -x '\''*/readme.txt'\'' -x '\''*/src/test/*'\''"'
 }
 

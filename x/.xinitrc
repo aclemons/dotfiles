@@ -11,8 +11,8 @@ sysmodmap=/etc/X11/xinit/.Xmodmap
 # Merge in defaults and keymaps
 [ -f $sysresources ] && /usr/bin/xrdb -merge $sysresources
 [ -f $sysmodmap ] && /usr/bin/xmodmap $sysmodmap
-[ -f $userresources ] && /usr/bin/xrdb -merge $userresources
-[ -f $usermodmap ] && /usr/bin/xmodmap $usermodmap
+[ -f "$userresources" ] && /usr/bin/xrdb -merge "$userresources"
+[ -f "$usermodmap" ] && /usr/bin/xmodmap "$usermodmap"
 
 if [ -z "$DBUS_SESSION_BUS_ADDRESS" ] && [ -x /usr/bin/dbus-launch ] ; then
   eval "$(dbus-launch --sh-syntax --exit-with-session)"

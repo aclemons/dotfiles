@@ -1,0 +1,61 @@
+[files]
+ignore-hidden = false
+extend-exclude = [
+  ".git/",
+  "bash/.oh-my-bash/",
+  "elvis/.elvis/elvis.syn",
+  "emacs/.emacs.d/",
+  "tmux/.tmux/",
+  "vim/.vim/pack/bundles/opt/vim-highlightedyank/",
+  "vim/.vim/pack/bundles/start/ale/",
+  "vim/.vim/pack/bundles/start/fzf.vim/",
+  "vim/.vim/pack/bundles/start/rust.vim/",
+  "vim/.vim/pack/bundles/start/tabular/",
+  "vim/.vim/pack/bundles/start/vim-airline-themes/",
+  "vim/.vim/pack/bundles/start/vim-airline/",
+  "vim/.vim/pack/bundles/start/vim-bundler/",
+  "vim/.vim/pack/bundles/start/vim-commentary/",
+  "vim/.vim/pack/bundles/start/vim-cucumber/",
+  "vim/.vim/pack/bundles/start/vim-dispatch/",
+  "vim/.vim/pack/bundles/start/vim-fugitive/",
+  "vim/.vim/pack/bundles/start/vim-localvimrc/",
+  "vim/.vim/pack/bundles/start/vim-monokai-tasty/",
+  "vim/.vim/pack/bundles/start/vim-projectionist/",
+  "vim/.vim/pack/bundles/start/vim-rails/",
+  "vim/.vim/pack/bundles/start/vim-repeat/",
+  "vim/.vim/pack/bundles/start/vim-rhubarb/",
+  "vim/.vim/pack/bundles/start/vim-ruby-heredoc-syntax/",
+  "vim/.vim/pack/bundles/start/vim-surround/",
+  "vim/.vim/pack/bundles/start/vim-terraform/",
+  "vim/.vim/pack/bundles/start/vim-unimpaired/",
+  "vim/.vim/pack/bundles/start/vim-vinegar/",
+]
+
+[default]
+locale = "en-gb"
+
+[default.extend-words]
+# Ignore some us spellings that are unavoidable.
+color = "color"
+colors = "colors"
+armor = "armor"
+synchronize = "synchronize"
+synchronized = "synchronized"
+center = "center"
+centered = "centered"
+maximize = "maximize"
+maximized = "maximized"
+minimize = "minimize"
+minimized = "minimized"
+behavior = "behavior"
+customize = "customize"
+customizations = "customizations"
+customization = "customization"
+initialization = "initialization"
+prioritized = "prioritized"
+emphasized = "emphasized"
+catalog = "catalog"
+artifact = "artifact"
+sie = "sie"
+ot = "ot"
+magent = "magent"
