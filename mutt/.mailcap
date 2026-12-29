@@ -1,18 +1,18 @@
-application/x-bzpdf; okular '%s'; test=test -n "$DISPLAY"; nametemplate=%s.pdf.bz2
+application/x-bzpdf; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' okular '%s'; test=test -n "$DISPLAY"; nametemplate=%s.pdf.bz2
 application/x-tar-gz; ark '%s'; test=test -n "$DISPLAY"
 application/x-gunzip; ark '%s'; test=test -n "$DISPLAY"
 application/x-zip-compressed; ark '%s'; test=test -n "$DISPLAY"
 application/x-gzip; ark '%s'; test=test -n "$DISPLAY"
-application/x-gzpdf; okular '%s'; test=test -n "$DISPLAY"; nametemplate=%s.pdf.gz
-application/x-pdf; okular '%s'; test=test -n "$DISPLAY"; nametemplate=%s.pdf
-application/pdf; okular '%s'; test=test -n "$DISPLAY"; nametemplate=%s.pdf
-image/gif; display 'gif:'%s''; test=test -n "$DISPLAY"
-image/bmp; display 'bmp:'%s''; test=test -n "$DISPLAY"
-image/jpeg; gwenview '%s'; test=test -n "$DISPLAY"
-image/jpg; gwenview '%s'; test=test -n "$DISPLAY"
-image/pdf; display 'pdf:'%s''; test=test -n "$DISPLAY"
-image/pjpeg; display 'jpeg:'%s''; test=test -n "$DISPLAY"
-image/png; gwenview '%s'; test=test -n "$DISPLAY"
-image/x-png; gwenview '%s'; test=test -n "$DISPLAY"
+application/x-gzpdf; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' okular '%s'; test=test -n "$DISPLAY"; nametemplate=%s.pdf.gz
+application/x-pdf; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' okular '%s'; test=test -n "$DISPLAY"; nametemplate=%s.pdf
+application/pdf; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' okular '%s'; test=test -n "$DISPLAY"; nametemplate=%s.pdf
+image/gif; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' display 'gif:'%s''; test=test -n "$DISPLAY"
+image/bmp; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' display 'bmp:'%s''; test=test -n "$DISPLAY"
+image/jpeg; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' gwenview '%s'; test=test -n "$DISPLAY"
+image/jpg; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' gwenview '%s'; test=test -n "$DISPLAY"
+image/pdf; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' display 'pdf:'%s''; test=test -n "$DISPLAY"
+image/pjpeg; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' display 'jpeg:'%s''; test=test -n "$DISPLAY"
+image/png; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' gwenview '%s'; test=test -n "$DISPLAY"
+image/x-png; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' gwenview '%s'; test=test -n "$DISPLAY"
 text/html; firejail --net=none --whitelist=/tmp/mutt.html w3m -T text/html -I %{charset} -o frame=0 -o meta_refresh=0 -o auto_image=0 %s; copiousoutput; description=HTML Text; nametemplate=%s.html
-video/x-ms-wmv; vlc '%s'; description="MS Video (WMV)"; test=test -n "$DISPLAY"
+video/x-ms-wmv; firejail --net=none --whitelist=/tmp/.X11-unix --whitelist='%s' vlc '%s'; description="MS Video (WMV)"; test=test -n "$DISPLAY"
