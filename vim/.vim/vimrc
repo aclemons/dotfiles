@@ -1,20 +1,10 @@
 set encoding=utf-8
 scriptencoding utf-8
 
-if v:version < '800'
-  runtime bundle/vim-pathogen/autoload/pathogen.vim
-  let g:pathogen_disabled = []
-  call add(g:pathogen_disabled, 'ale')
-  execute pathogen#infect()
+if !has('nvim')
+  source $VIMRUNTIME/defaults.vim
+  set mouse=
 endif
-
-if has('nvim')
-  packadd firenvim
-
-  if has('python3')
-    packadd semshi
-  end
-end
 
 if !has('nvim')
   packadd vim-highlightedyank
@@ -104,29 +94,18 @@ let g:ruby_heredoc_syntax_filetypes = {
   \},
 \}
 
-" Yes, test for > 1, not > 0. There's no use in jumping to line 1,
-" if Vim would start at line 1 anyway.
 if has('nvim')
-  autocmd BufReadPost *
-    \  if line("'\"") > 1 && line("'\"") <= line("$")
-    \|   exe 'normal! g`"zvzz'
-    \| endif
+  augroup restore_cursor
+    autocmd!
+    autocmd BufReadPost *
+      \  if line("'\"") > 1 && line("'\"") <= line("$") && !&diff
+      \     && &filetype !~# 'commit' && index(['xxd', 'gitrebase', 'tutor'], &filetype) == -1
+      \|   exe 'normal! g`"zvzz'
+      \| endif
+  augroup END
 endif
 
-if v:version < '800'
-  let g:syntastic_ruby_checkers = ['rubocop']
-  let g:syntastic_eruby_checkers = ['ruumba']
-  set statusline+=%#warningmsg#
-  set statusline+=%{SyntasticStatuslineFlag()}
-  set statusline+=%*
-
-  let g:syntastic_always_populate_loc_list = 1
-  let g:syntastic_auto_loc_list = 0
-  let g:syntastic_check_on_open = 1
-  let g:syntastic_check_on_wq = 0
-else
-  let g:airline#extensions#ale#enabled = 1
-endif
+let g:airline#extensions#ale#enabled = 1
 
 let g:localvimrc_persistent = 1
 let g:localvimrc_sandbox = 1
