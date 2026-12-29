@@ -9,8 +9,8 @@ importers:
   .:
     devDependencies:
       '@modelcontextprotocol/server-filesystem':
-        specifier: 2.4.3
-        version: 2.4.3
+        specifier: 2.6.0
+        version: 2.6.0
       '@vue/language-server':
         specifier: 3.4.4
         version: 3.4.4(typescript@6.0.3)
@@ -92,8 +92,8 @@ packages:
     peerDependencies:
       '@modelcontextprotocol/server': ^2.4.0
 
-  '@modelcontextprotocol/server-filesystem@2.4.3':
-    resolution: {integrity: sha512-g+5xMPY87CCmzLOiWkv5bL9P7cNLGrO51NErCtEGge7R4tsTqOlIWYUcYXV1SxfDdYpTLtqL2+SiWdrZXHlkVQ==}
+  '@modelcontextprotocol/server-filesystem@2.6.0':
+    resolution: {integrity: sha512-F3+4O9CY/jEehp3k6vhmi//tD7/ZQ5WafKpfLfeoxS7MgwXpZR/uPqhLckaapy7Sbb0wGwwRPGy1rlIwHed8Fg==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -222,8 +222,8 @@ packages:
     resolution: {integrity: sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw==}
     engines: {node: '>=20'}
 
-  diff@8.0.4:
-    resolution: {integrity: sha512-DPi0FmjiSU5EvQV0++GFDOJ9ASQUVFh5kD+OzOnYdi7n3Wpm9hWWGfB/O2blfHcMVTL5WkQXSnRiK9makhrcnw==}
+  diff@9.0.0:
+    resolution: {integrity: sha512-svtcdpS8CgJyqAjEQIXdb3OjhFVVYjzGAPO8WGCmRbrml64SPw/jJD4GoE98aR7r25A0XcgrK3F02yw9R/vhQw==}
     engines: {node: '>=0.3.1'}
 
   dunder-proto@1.0.1:
@@ -616,11 +616,11 @@ snapshots:
       '@modelcontextprotocol/server': 2.4.0
       hono: 4.13.23
 
-  '@modelcontextprotocol/server-filesystem@2.4.3':
+  '@modelcontextprotocol/server-filesystem@2.6.0':
     dependencies:
       '@modelcontextprotocol/node': 2.1.2(@modelcontextprotocol/server@2.4.0)
       '@modelcontextprotocol/server': 2.4.0
-      diff: 8.0.4
+      diff: 9.0.0
       minimatch: 11.0.10
       zod: 4.6.7
 
@@ -805,7 +805,7 @@ snapshots:
 
   commander@14.0.3: {}
 
-  diff@8.0.4: {}
+  diff@9.0.0: {}
 
   dunder-proto@1.0.1:
     dependencies:
