@@ -189,6 +189,13 @@ function _add_to_history() {
     local history
     history=$(HISTTIMEFORMAT='' builtin history 1 | sed '1 s/^ *[0-9][0-9]*[* ] //')
 
+    # don't historise secrets
+    if [[ $history =~ $_bashrc_secret_regex ]] ; then
+        builtin history -d $((HISTCMD - 1))
+        history -a
+        return
+    fi
+
     [ "$_last_history" = "$history" ] && return;
 
     local quoted_pwd=${PWD//\"/\\\"}
@@ -200,9 +207,7 @@ function _add_to_history() {
     line="$line \"$quoted_pwd\""
     line="$line $history"
 
-    if ! [[ $history =~ $_bashrc_secret_regex ]] ; then
-      printf "%s\n" "$line" >> "$_bashrc_eternal_history_file"
-    fi
+    printf "%s\n" "$line" >> "$_bashrc_eternal_history_file"
 
     _last_history=$history
 
