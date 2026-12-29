@@ -482,6 +482,15 @@ fi
 # Misc Functions #
 ##################
 
+# When editing with pass, if we are using elvis, force temp files to /dev/shm
+function pass() {
+  if [[ ${1:-} == edit ]] ; then
+    SESSIONPATH=/dev/shm command pass "$@"
+  else
+    command pass "$@"
+  fi
+}
+
 function rubpdf() {
   if [ $# -ne 1 ] ; then
     echo "Usage: rubpdf [tex file]"
