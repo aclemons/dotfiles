@@ -1,0 +1,26 @@
+#!/bin/bash
+
+set -e
+set -o pipefail
+
+cmd=/usr/bin/claude
+
+if ! command -v firejail > /dev/null 2>&1 ; then
+  printf "firejail not found\n" >&2
+  exit 1
+fi
+
+if [ "$PWD" = "$HOME" ] ; then
+  printf "claude: refusing to run in \$HOME\n" >&2
+  exit 1
+fi
+
+envfile=$HOME/.config/claude-env
+if [ -r "$envfile" ] ; then
+  set -a
+  # shellcheck source=/dev/null
+  . "$envfile"
+  set +a
+fi
+
+exec firejail --whitelist="$PWD" "$cmd" "$@"

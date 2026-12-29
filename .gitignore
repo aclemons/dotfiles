@@ -4,6 +4,7 @@ i3/.config/i3/config
 mutt/.mutt/account
 mutt/.mutt/cache/
 mutt/.mutt/lists
+system/dev-egress/allow.work.txt
 vim/.config/
 vim/.local/
 vim/.vim/.netrwhist

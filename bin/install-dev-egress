@@ -1,0 +1,43 @@
+#!/bin/sh
+#
+# Set up tinyproxy for the dev user.
+
+set -e
+
+if [ "$(id -u)" -ne 0 ] ; then
+  printf 'run as root\n' >&2
+  exit 1
+fi
+
+src=$(cd "$(dirname "$0")/../system/dev-egress" && pwd)
+
+install -m 644 "$src/tinyproxy-dev.conf" /etc/tinyproxy/tinyproxy-dev.conf
+install -m 644 "$src/allow.txt" /etc/tinyproxy/dev-allow.txt
+if [ -f "$src/allow.work.txt" ] ; then
+  printf '\n# from allow.work.txt\n' >> /etc/tinyproxy/dev-allow.txt
+  cat "$src/allow.work.txt" >> /etc/tinyproxy/dev-allow.txt
+fi
+install -m 644 "$src/egress.nft" /etc/dev-egress.nft
+
+touch /var/log/tinyproxy-dev.log
+chown nobody:nobody /var/log/tinyproxy-dev.log
+
+pkill -f 'tinyproxy.*tinyproxy-dev.conf' || true
+tinyproxy -c /etc/tinyproxy/tinyproxy-dev.conf
+nft -f /etc/dev-egress.nft
+
+printf 'Make sure the configuration is also in /etc/rc.d/rc.local and /etc/rc.d/rc.local_shutdown:\n'
+
+cat << EOF
+# startup
+if [ -e /etc/tinyproxy/tinyproxy-dev.conf ]; then
+  tinyproxy -c /etc/tinyproxy/tinyproxy-dev.conf
+  nft -f /etc/dev-egress.nft
+fi
+
+# shutdown
+if [ -e /etc/tinyproxy/tinyproxy-dev.conf ]; then
+  pkill -f 'tinyproxy.*tinyproxy-dev.conf' || true
+  nft delete table inet dev_egress 2> /dev/null || true
+fi
+EOF

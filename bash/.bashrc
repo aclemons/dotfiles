@@ -296,6 +296,17 @@ export SAM_CLI_TELEMETRY=0
 
 export PATH="$HOME/bin:$HOME/.local/bin:$HOME/.node-tools/node_modules/.bin:$HOME/go/bin:$PATH"
 export SQLPATH="$HOME/.sqlplus"
+
+# dev user must go through a filtering proxy
+if [[ $(id -un) == dev ]] ; then
+  export HTTPS_PROXY=http://127.0.0.1:8888
+  export HTTP_PROXY=$HTTPS_PROXY
+  export https_proxy=$HTTPS_PROXY
+  export http_proxy=$HTTPS_PROXY
+  export NO_PROXY=localhost,127.0.0.1
+  export no_proxy=$NO_PROXY
+fi
+
 export NLS_LANG="ENGLISH_NEW ZEALAND.AL32UTF8"
 
 #############

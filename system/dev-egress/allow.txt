@@ -1,0 +1,23 @@
+# Allowed hosts for the dev user
+# git hosts
+^github\.com$
+^api\.github\.com$
+^codeload\.github\.com$
+^([a-z0-9-]+\.)?githubusercontent\.com$
+^gitlab\.com$
+^codeberg\.org$
+# openrouter
+^openrouter\.ai$
+# package registries
+^registry\.npmjs\.org$
+^pypi\.org$
+^files\.pythonhosted\.org$
+^crates\.io$
+^index\.crates\.io$
+^static\.crates\.io$
+^proxy\.golang\.org$
+^sum\.golang\.org$
+# docker hub
+^registry-1\.docker\.io$
+^auth\.docker\.io$
+^production\.cloudflare\.docker\.com$

@@ -1,0 +1,56 @@
+#!/bin/sh
+
+set -e
+
+macosx=false
+case "$(uname)" in
+Darwin) macosx=true;;
+esac
+
+for cmd in stow xstow ; do
+  if command -v "$cmd" > /dev/null 2>&1 ; then
+    prog="$cmd"
+    break
+  fi
+done
+
+if [ -z "$prog" ] ; then
+  printf 'stow/xstow required!\n' >&2
+  exit 1
+fi
+
+mkdir -p "$HOME/.cargo"
+mkdir -p "$HOME/.gnupg"
+chmod 0700 "$HOME/.gnupg"
+mkdir -p "$HOME/.gnupg-pass"
+chmod 0700 "$HOME/.gnupg-pass"
+mkdir -p "$HOME/.config"
+mkdir -p "$HOME/.local/share"
+mkdir -p "$HOME/.local/share/applications"
+mkdir -p "$HOME/.config/firejail"
+mkdir -p "$HOME/bin"
+mkdir -p "$HOME/.mutt"
+mkdir -p "$HOME/.ssh"
+chmod 0700 "$HOME/.ssh"
+mkdir -p "$HOME/.spacemacs.d"
+mkdir -p "$HOME/.vim"
+
+for package in aspell bash elvis emacs firejail git home-bin node nvi readline tmux vim ; do
+  if [ "$package" = "firejail" ] ; then
+    if command -v firejail > /dev/null 2>&1 ; then
+      printf 'Configuring %s\n' "$package"
+
+      "$prog" "$package"
+    else
+      printf 'Unconfiguring %s\n' "$package"
+
+      "$prog" -D "$package"
+    fi
+  else
+    printf 'Configuring %s\n' "$package"
+
+    "$prog" "$package"
+  fi
+done
+
+printf 'Finished!\n'

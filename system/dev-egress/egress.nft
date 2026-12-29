@@ -1,0 +1,12 @@
+table inet dev_egress
+delete table inet dev_egress
+
+table inet dev_egress {
+  chain out {
+    type filter hook output priority 0; policy accept;
+    meta skuid "dev" oifname "lo" udp dport 53 reject
+    meta skuid "dev" oifname "lo" tcp dport 53 reject
+    meta skuid "dev" oifname "lo" accept
+    meta skuid "dev" reject
+  }
+}

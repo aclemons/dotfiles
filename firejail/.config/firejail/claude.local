@@ -1,0 +1,6 @@
+mkdir ${HOME}/.claude
+mkfile ${HOME}/.claude.json
+whitelist ${HOME}/.claude
+whitelist ${HOME}/.claude.json
+include whitelist-common.inc
+private-etc claude-code

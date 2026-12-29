@@ -1,0 +1,36 @@
+#!/bin/sh
+#
+# Push work from the dev user.
+
+set -e
+
+devuser=${HANDOFF_DEV_USER:-dev}
+dir=${HANDOFF_DIR:-/srv/handoff}
+base=${1:-}
+
+if [ "$(id -un)" != "$devuser" ] ; then
+  printf 'dev-out must be run as %s\n' "$devuser" >&2
+  exit 1
+fi
+
+if [ -z "$base" ] ; then
+  base="$(git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' 2> /dev/null || printf master)"
+fi
+
+top="$(git rev-parse --show-toplevel)"
+project="$(basename "$top")"
+out="$dir/$project.bundle"
+
+if [ -n "$(git status --porcelain)" ] ; then
+  printf 'warning: uncommitted changes detected\n' >&2
+fi
+
+if [ "$(git rev-list --count "$base"..HEAD)" -eq 0 ] ; then
+  printf 'nothing to hand over: no commits ahead of %s\n' "$base" >&2
+  exit 1
+fi
+
+git bundle create "$out" "$base"..HEAD
+chmod 644 "$out"
+
+printf 'wrote %s (commits ahead of %s)\n' "$out" "$base"

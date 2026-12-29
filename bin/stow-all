@@ -7,7 +7,6 @@ case "$(uname)" in
 Darwin) macosx=true;;
 esac
 
-
 for cmd in stow xstow ; do
   if command -v "$cmd" > /dev/null 2>&1 ; then
     prog="$cmd"
@@ -15,8 +14,8 @@ for cmd in stow xstow ; do
   fi
 done
 
-if [ "$prog" = "" ] ; then
-  printf "stow/xstow required!\n"
+if [ -z "$prog" ] ; then
+  printf 'stow/xstow required!\n' >&2
   exit 1
 fi
 
@@ -28,6 +27,7 @@ chmod 0700 "$HOME/.gnupg-pass"
 mkdir -p "$HOME/.config"
 mkdir -p "$HOME/.local/share"
 mkdir -p "$HOME/.local/share/applications"
+mkdir -p "$HOME/.config/firejail"
 mkdir -p "$HOME/bin"
 mkdir -p "$HOME/.mutt"
 mkdir -p "$HOME/.ssh"
@@ -35,9 +35,19 @@ chmod 0700 "$HOME/.ssh"
 mkdir -p "$HOME/.spacemacs.d"
 mkdir -p "$HOME/.vim"
 
-for package in aspell bash desktop elvis emacs git gnupg home-bin i3 mutt node nvi readline ssh tmux vim x ; do
+for package in aspell bash desktop elvis emacs firejail git gnupg home-bin i3 mutt node nvi readline ssh tmux vim x ; do
   if [ "$package" = "i3" ] || [ "$package" = "x" ] || [ "$package" = "desktop" ] ; then
     if command -v X > /dev/null 2>&1 && [ "$(id -u)" -ne 0 ] ; then
+      printf 'Configuring %s\n' "$package"
+
+      "$prog" "$package"
+    else
+      printf 'Unconfiguring %s\n' "$package"
+
+      "$prog" -D "$package"
+    fi
+  elif [ "$package" = "firejail" ] ; then
+    if command -v firejail > /dev/null 2>&1 ; then
       printf 'Configuring %s\n' "$package"
 
       "$prog" "$package"
@@ -62,5 +72,17 @@ for package in aspell bash desktop elvis emacs git gnupg home-bin i3 mutt node n
     "$prog" "$package"
   fi
 done
+
+if [ "$(id -u)" -eq 0 ] && id dev > /dev/null 2>&1 && command -v tinyproxy > /dev/null 2>&1 && command -v nft > /dev/null 2>&1 ; then
+  printf 'Configuring dev egress limit\n'
+
+  "$(dirname "$0")/install-dev-egress"
+fi
+
+if [ "$(id -u)" -eq 0 ] ; then
+  printf 'Configuring Claude managed settings\n'
+
+  "$(dirname "$0")/install-claude-managed"
+fi
 
 printf 'Finished!\n'

@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+if [ "$(id -u)" -ne 0 ] ; then
+  printf 'run as root\n' >&2
+  exit 1
+fi
+
+src=$(cd "$(dirname "$0")/../system/claude" && pwd)
+
+install -d -m 755 /etc/claude-code
+install -m 644 "$src/managed-settings.json" /etc/claude-code/managed-settings.json

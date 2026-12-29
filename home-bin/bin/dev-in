@@ -1,0 +1,50 @@
+#!/bin/sh
+#
+# Pull work from the dev user.
+
+set -e
+
+devuser=${HANDOFF_DEV_USER:-dev}
+dir=${HANDOFF_DIR:-/srv/handoff}
+ref=refs/remotes/dev/handoff
+
+if [ "$(id -un)" = "$devuser" ] ; then
+  printf 'dev-in must not be run as %s\n' "$devuser" >&2
+  exit 1
+fi
+
+accept=false
+if [ "${1:-}" = "accept" ] ; then
+  accept=true
+  shift
+fi
+
+base=${1:-master}
+
+top="$(git rev-parse --show-toplevel)"
+project="$(basename "$top")"
+bundle="$dir/$project.bundle"
+
+if [ ! -f "$bundle" ] ; then
+  printf 'no bundle at %s\n' "$bundle" >&2
+  exit 1
+fi
+
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+cp "$bundle" "$tmp"
+
+if $accept ; then
+  [ "$(git rev-parse --abbrev-ref HEAD)" = "$base" ] || { printf 'check out %s first\n' "$base" >&2; exit 1; }
+  [ -z "$(git status --porcelain)" ] || { printf 'working tree is not clean\n' >&2; exit 1; }
+
+  git rev-parse --verify --quiet "$ref" > /dev/null || { printf 'run dev-in first\n' >&2; exit 1; }
+  git merge --squash "$ref"
+  git commit -S --no-verify
+
+  printf 'committed.\n'
+else
+  git bundle verify "$tmp"
+  git fetch "$tmp" "+HEAD:$ref"
+  git log -p --stat "$base..$ref"
+fi
