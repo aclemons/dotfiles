@@ -36,5 +36,8 @@ if grep ubuntu /etc/os-release > /dev/null 2>&1 ; then
   sed -i '/^tiling_drag modifier/d' "$HOME/.config/i3/config"
 fi
 
+# in X, use ksshaskpass instead of x11-ssh-askpass
+export SSH_ASKPASS=/usr/bin/ksshaskpass
+
 # Start i3
 exec ssh-agent /usr/bin/i3
