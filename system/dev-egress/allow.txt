@@ -24,3 +24,5 @@
 ^production\.cloudflare\.docker\.com$
 # node versions
 ^nodejs\.org$
+# tests etc
+^cdn\.playwright\.dev$
