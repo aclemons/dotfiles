@@ -26,6 +26,13 @@ case "$name" in
     ;;
 esac
 
+# Allow desktop notifications from dunst
+case "$name" in
+  accounts|general)
+    opts+=(--dbus-user.talk=org.freedesktop.Notifications)
+    ;;
+esac
+
 home="$HOME/.sandbox/firefox-$name"
 mkdir -p "$home/Downloads"
 chmod 0700 "$HOME/.sandbox" "$home"
