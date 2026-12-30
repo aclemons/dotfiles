@@ -17,6 +17,7 @@
 ^static\.crates\.io$
 ^proxy\.golang\.org$
 ^sum\.golang\.org$
+^npm\.pkg\.github\.com$
 # docker hub
 ^registry-1\.docker\.io$
 ^auth\.docker\.io$
