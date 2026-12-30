@@ -13,12 +13,25 @@ shift || true
 
 opts=()
 
+# Make sure each profile has a unique remote name.
+opts+=("--env=MOZ_APP_REMOTINGNAME=firefox-$name" "--env=MOZ_NO_REMOTE=1")
+
 case "$name" in
   money|accounts)
     run=/run/user/$(id -u)
     opts+=(--nosound "--blacklist=$run/pipewire-0" "--blacklist=$run/pipewire-0-manager" "--blacklist=$run/pulse")
     ;;
-  general)
+esac
+
+# allow keepassxc for passkeys in money profile
+case "$name" in
+  money)
+    opts+=("--noblacklist=/run/user/$(id -u)/app" "--whitelist=/run/user/$(id -u)/app/org.keepassxc.KeePassXC")
+    ;;
+esac
+
+case "$name" in
+  money|accounts|general)
     ;;
   *)
     printf "usage: firefox-sandbox money|accounts|general [args]\n" >&2
@@ -37,4 +50,4 @@ home="$HOME/.sandbox/firefox-$name"
 mkdir -p "$home/Downloads"
 chmod 0700 "$HOME/.sandbox" "$home"
 
-exec firejail --private="$home" --novideo --blacklist=/srv "${opts[@]}" firefox -no-remote --class "firefox-$name" --name "firefox-$name" --profile "$HOME/profile" "$@"
+exec firejail --private="$home" --novideo --blacklist=/srv "${opts[@]}" firefox -no-remote --class "firefox-$name" --name "firefox-$name" --profile "$HOME/profile-$name" "$@"
