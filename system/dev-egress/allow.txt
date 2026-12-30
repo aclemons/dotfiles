@@ -22,3 +22,5 @@
 ^registry-1\.docker\.io$
 ^auth\.docker\.io$
 ^production\.cloudflare\.docker\.com$
+# node versions
+^nodejs\.org$
