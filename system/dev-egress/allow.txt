@@ -27,3 +27,7 @@
 # tests etc
 ^cdn\.playwright\.dev$
 ^playwright\.download\.prss\.microsoft\.com$
+# emacs package archives
+^melpa\.org$
+^elpa\.nongnu\.org$
+^elpa\.gnu\.org$
