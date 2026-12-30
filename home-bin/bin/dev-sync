@@ -1,0 +1,105 @@
+#!/bin/bash
+#
+# Work with private gh repos from the dev user.
+#
+# /srv/mirrors
+# root:  install -d -o <me> -g users -m 755 /srv/mirrors.
+
+set -e
+set -o pipefail
+
+devuser=${HANDOFF_DEV_USER:-dev}
+mirrors=${DEV_MIRRORS:-/srv/mirrors}
+
+if [ "$(id -un)" = "$devuser" ] ; then
+  printf 'dev-sync must not be run as %s\n' "$devuser" >&2
+  exit 1
+fi
+
+if [ ! -d "$mirrors" ] || [ ! -w "$mirrors" ] ; then
+  printf '%s must exist and be writable\n' "$mirrors" >&2
+  exit 1
+fi
+
+harden() {
+  git -C "$1" config core.hooksPath /dev/null
+  git -C "$1" config fetch.recurseSubmodules false
+  git -C "$1" config transfer.fsckObjects true
+}
+
+check_name() {
+  case "$1" in
+  ''|.*|*/*|*[!A-Za-z0-9._-]*)
+    printf 'bad mirror name: %s\n' "$1" >&2
+
+    exit 1
+    ;;
+  esac
+}
+
+fetch_one() {
+  path="$mirrors/$1.git"
+
+  if [ ! -d "$path" ] ; then
+    printf 'no mirror %s\n' "$1" >&2
+    return 1
+  fi
+
+  printf '== %s\n' "$1"
+
+  git -C "$path" fetch --prune --no-recurse-submodules
+
+  chmod -R a+rX "$path"
+}
+
+cmd=${1:-}
+
+case "$cmd" in
+add)
+  url=${2:?usage: dev-sync add <url> [name]}
+
+  name=${3:-$(basename "$url" .git)}
+
+  check_name "$name"
+
+  path="$mirrors/$name.git"
+
+  if [ -e "$path" ] ; then
+    printf '%s already exists\n' "$path" >&2
+    exit 1
+  fi
+
+  git clone --bare --no-recurse-submodules "$url" "$path"
+
+  harden "$path"
+
+  git -C "$path" config remote.origin.fetch '+refs/heads/*:refs/heads/*'
+  git -C "$path" config --add remote.origin.fetch '+refs/tags/*:refs/tags/*'
+  git -C "$path" config remote.origin.prune true
+
+  chmod -R a+rX "$path"
+
+  printf 'created %s\n' "$path"
+  ;;
+list)
+  for m in "$mirrors"/*.git ; do
+    [ -d "$m" ] || continue
+
+    basename "$m" .git
+  done
+  ;;
+*)
+  if [ $# -eq 0 ] ; then
+    for m in "$mirrors"/*.git ; do
+      [ -d "$m" ] || continue
+
+      fetch_one "$(basename "$m" .git)"
+    done
+  else
+    for name in "$@" ; do
+      check_name "$name"
+      fetch_one "$name"
+    done
+  fi
+  ;;
+esac
