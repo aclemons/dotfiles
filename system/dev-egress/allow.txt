@@ -26,3 +26,4 @@
 ^nodejs\.org$
 # tests etc
 ^cdn\.playwright\.dev$
+^playwright\.download\.prss\.microsoft\.com$
