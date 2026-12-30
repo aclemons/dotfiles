@@ -1,0 +1,23 @@
+#!/bin/sh
+#
+# Locks the "work-cert" keyring after screen lock
+
+grace=${LOCK_CERT_GRACE:-1800}
+pid=
+
+xscreensaver-command -watch | while read -r event _ ; do
+  case "$event" in
+  LOCK)
+    if [ -n "$pid" ] ; then kill "$pid" 2> /dev/null ; fi
+
+    ( sleep "$grace" ; lock-cert ) &
+
+    pid=$!
+    ;;
+  UNBLANK)
+    if [ -n "$pid" ] ; then kill "$pid" 2> /dev/null ; fi
+
+    pid=
+    ;;
+  esac
+done

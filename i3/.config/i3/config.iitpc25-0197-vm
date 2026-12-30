@@ -1,0 +1,7 @@
+# lock screen
+bindsym Control+Mod1+l exec xscreensaver-command --lock
+
+exec xscreensaver -no-splash &
+
+# Lock the work-cert keyring after timeout
+exec --no-startup-id lock-cert-watch
