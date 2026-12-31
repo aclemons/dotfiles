@@ -6,6 +6,7 @@
 ^([a-z0-9-]+\.)?githubusercontent\.com$
 ^gitlab\.com$
 ^codeberg\.org$
+^git\.slackbuilds\.org$
 # openrouter
 ^openrouter\.ai$
 # package registries
