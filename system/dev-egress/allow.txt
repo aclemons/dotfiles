@@ -20,6 +20,7 @@
 ^sum\.golang\.org$
 ^npm\.pkg\.github\.com$
 ^hackage\.haskell\.org$
+^slackbuilds\.org$
 # ghc/cabal toolchain downloads
 ^downloads\.haskell\.org$
 # docker hub
