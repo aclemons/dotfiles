@@ -19,6 +19,9 @@
 ^proxy\.golang\.org$
 ^sum\.golang\.org$
 ^npm\.pkg\.github\.com$
+^hackage\.haskell\.org$
+# ghc/cabal toolchain downloads
+^downloads\.haskell\.org$
 # docker hub
 ^registry-1\.docker\.io$
 ^auth\.docker\.io$
