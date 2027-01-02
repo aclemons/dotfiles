@@ -33,6 +33,7 @@
 ^ghcr\.io$
 ^public\.ecr\.aws$
 ^d5l0dvt14r5h8\.cloudfront\.net$
+^lambda-insights-extension\.s3-ap-northeast-1\.amazonaws\.com$
 # node versions
 ^nodejs\.org$
 # tests etc
