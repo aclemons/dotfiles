@@ -305,6 +305,8 @@ if [[ $(id -un) == dev ]] ; then
   export http_proxy=$HTTPS_PROXY
   export NO_PROXY=localhost,127.0.0.1
   export no_proxy=$NO_PROXY
+  # no x for dev
+  unset DISPLAY XAUTHORITY
 fi
 
 export NLS_LANG="ENGLISH_NEW ZEALAND.AL32UTF8"
