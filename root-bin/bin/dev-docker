@@ -1,0 +1,49 @@
+#!/bin/bash
+#
+# Rootless docker for the dev user.
+# Run as root: `dev-docker start` from rc.local, `dev-docker stop` from rc.local_shutdown.
+
+set -e
+
+devuser=dev
+
+uid="$(id -u "$devuser")"
+gid="$(id -g "$devuser")"
+
+run="/run/user/$uid"
+log=/var/log/dev-docker.log
+
+case "${1:-}" in
+start)
+  if pgrep -u "$devuser" -f dockerd > /dev/null ; then
+    printf 'rootless dockerd already running\n' >&2
+
+    exit 0
+  fi
+
+  install -d -o "$uid" -g "$gid" -m 700 "$run"
+  install -m 600 -o "$uid" -g "$gid" /dev/null "$log"
+
+  setsid su -s /bin/bash "$devuser" -c "
+    export HOME=/home/$devuser XDG_RUNTIME_DIR=$run
+
+    export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+
+    export HTTP_PROXY=http://127.0.0.1:8888 HTTPS_PROXY=http://127.0.0.1:8888
+    export http_proxy=\$HTTP_PROXY https_proxy=\$HTTPS_PROXY
+    export NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1
+
+    export DOCKERD_ROOTLESS_ROOTLESSKIT_NET=slirp4netns
+    export DOCKERD_ROOTLESS_ROOTLESSKIT_DISABLE_HOST_LOOPBACK=true
+
+    exec dockerd-rootless.sh
+  " >> "$log" 2>&1 < /dev/null &
+  ;;
+stop)
+  pkill -u "$devuser" -f dockerd || true
+  ;;
+*)
+  printf 'usage: dev-docker start|stop\n' >&2
+  exit 1
+  ;;
+esac

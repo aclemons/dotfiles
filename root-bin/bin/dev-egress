@@ -1,0 +1,48 @@
+#!/bin/sh
+#
+# Egress filtering for the dev user: tinyproxy hostname allowlist + nft reject.
+# Run as root: `dev-egress start` from rc.local, `dev-egress stop` from
+# rc.local_shutdown, `dev-egress restart` after editing allow.txt/allow.work.txt.
+
+set -e
+
+if [ "$(id -u)" -ne 0 ] ; then
+  printf 'run as root\n' >&2
+  exit 1
+fi
+
+src=$(cd "$(dirname "$(readlink -f "$0")")/../../system/dev-egress" && pwd)
+
+run=/run/dev-egress
+pattern='tinyproxy.*tinyproxy-dev.conf'
+
+case "${1:-}" in
+start|restart)
+  pkill -f "$pattern" || true
+
+  install -d -m 755 "$run"
+
+  cp "$src/allow.txt" "$run/allow.txt"
+
+  if [ -f "$src/allow.work.txt" ] ; then
+    printf '\n# from allow.work.txt\n' >> "$run/allow.txt"
+    cat "$src/allow.work.txt" >> "$run/allow.txt"
+  fi
+
+  chmod 644 "$run/allow.txt"
+
+  touch /var/log/tinyproxy-dev.log
+  chown nobody:nobody /var/log/tinyproxy-dev.log
+
+  tinyproxy -c "$src/tinyproxy-dev.conf"
+  nft -f "$src/egress.nft"
+  ;;
+stop)
+  pkill -f "$pattern" || true
+  nft delete table inet dev_egress 2> /dev/null || true
+  ;;
+*)
+  printf 'usage: dev-egress start|stop|restart\n' >&2
+  exit 1
+  ;;
+esac

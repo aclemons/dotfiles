@@ -307,6 +307,9 @@ if [[ $(id -un) == dev ]] ; then
   export no_proxy=$NO_PROXY
   # no x for dev
   unset DISPLAY XAUTHORITY
+  # dev user uses a rootless docker daemon
+  DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock"
+  export DOCKER_HOST
 fi
 
 export NLS_LANG="ENGLISH_NEW ZEALAND.AL32UTF8"
