@@ -27,6 +27,8 @@
 ^registry-1\.docker\.io$
 ^auth\.docker\.io$
 ^production\.cloudflare\.docker\.com$
+# other container registries
+^ghcr\.io$
 # node versions
 ^nodejs\.org$
 # tests etc
