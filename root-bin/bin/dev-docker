@@ -34,7 +34,7 @@ start)
     export NO_PROXY=localhost,127.0.0.1 no_proxy=localhost,127.0.0.1
 
     export DOCKERD_ROOTLESS_ROOTLESSKIT_NET=slirp4netns
-    export DOCKERD_ROOTLESS_ROOTLESSKIT_DISABLE_HOST_LOOPBACK=true
+    export DOCKERD_ROOTLESS_ROOTLESSKIT_DISABLE_HOST_LOOPBACK=false
 
     exec dockerd-rootless.sh
   " >> "$log" 2>&1 < /dev/null &
