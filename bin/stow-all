@@ -42,7 +42,7 @@ mkdir -p "$HOME/.spacemacs.d"
 mkdir -p "$HOME/.vim"
 
 for package in aspell bash desktop elvis emacs firejail git gnupg home-bin i3 mutt node nvi readline root-bin ssh tmux vim x ; do
-  if $dev && { [ "$package" = "desktop" ] || [ "$package" = "gnupg" ] || [ "$package" = "i3" ] || [ "$package" = "mutt" ] || [ "$package" = "root-bin" ] || [ "$package" = "ssh" ] || [ "$package" = "x" ] ; } ; then
+  if $dev && { [ "$package" = "desktop" ] || [ "$package" = "i3" ] || [ "$package" = "root-bin" ] || [ "$package" = "ssh" ] || [ "$package" = "x" ] ; } ; then
     printf 'Unconfiguring %s\n' "$package"
 
     "$prog" -D "$package"
